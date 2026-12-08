@@ -13,9 +13,16 @@ JOKE = (
 )
 
 
+OUTPUT_DIR = os.environ.get("OUTPUT_DIR", "/output")
+
+
 def main():
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+    # The bounty gate is 1-280 non-whitespace characters: fail loudly
+    # instead of writing an entry the judge would never see.
+    if not (1 <= len(JOKE) <= 280 and JOKE.strip()):
+        raise SystemExit("entry outside the 1-280 character gate")
+    os.makedirs(OUTPUT_DIR, exist_ok=True)
+    with open(os.path.join(OUTPUT_DIR, "entry.txt"), "w", encoding="utf-8") as f:
         f.write(JOKE)
 
 
